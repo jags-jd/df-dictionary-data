@@ -1,8 +1,8 @@
-# DF Dictionary content
+# DF Dictionary
 
-Content updates for my personal DF Dictionary Android app.
+My personal Android app for Digital Foundry's technical terms and game reviews.
 
-The app checks `data.json` when it opens. If this file's `version` is newer than the content
-built into the app, the app downloads it and shows "New content is ready".
-
-- `data.json`: every glossary term and game review, plus a `version` timestamp.
+- `data.json`: all terms and reviews. The installed app downloads it when it's newer than its own content.
+- `app/`: the app's design and code (`shell.html`) and its fonts.
+- `build.js`: run `node build.js` to build the app page into `../df-dictionary/www`.
+- `CLAUDE.md`: notes for Claude Code on how the project works and the content rules.

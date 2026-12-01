@@ -1,0 +1,1034 @@
+<title>Digital Foundry Dictionary</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#11151c">
+<meta name="df-data-version" content="__dataversion__">
+<meta name="df-data-url" content="__dataurl__">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* The app build has no page reset, so hidden parts must be hidden here too. */
+[hidden]{display:none!important}
+/* Layout: single-column phone app — sticky search header, scrolling list, fixed bottom tab bar */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --fg:#141a22; --muted:#5b6676; --line:#dde2ea;
+  --accent:#e0661b; --accent-soft:#fbe9dd; --chip:#e8ecf2;
+  --good:#1f8a52; --warn:#b7791f;
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --tabbar:64px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1319; --surface:#171d26; --fg:#e7ebf1; --muted:#94a0b2; --line:#263040;
+  --accent:#ff8a3d; --accent-soft:#3a2416; --chip:#202834; --good:#4cc488; --warn:#e0b04a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1319; --surface:#171d26; --fg:#e7ebf1; --muted:#94a0b2; --line:#263040;
+  --accent:#ff8a3d; --accent-soft:#3a2416; --chip:#202834; --good:#4cc488; --warn:#e0b04a; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+header .wrap{padding-block:12px 10px;display:grid;gap:10px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand h1{margin:0;font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:.01em;line-height:1;text-transform:uppercase}
+.brand h1 span{color:var(--accent)}
+.ft{flex:0 0 auto;display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.ft svg{display:block}
+.search{position:relative}
+.search input{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:10px 12px 10px 36px;font:inherit;font-size:16px}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:0;background:var(--chip);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+
+main .wrap{padding-block:14px calc(var(--tabbar) + 24px + env(safe-area-inset-bottom,0px))}
+.section-head{margin:18px 0 8px;display:grid;gap:2px}
+.section-head:first-child{margin-top:4px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.section-head h2{margin:0;font-family:var(--display);font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+.section-head p{margin:0;color:var(--muted);font-size:14px;max-width:65ch}
+.count{color:var(--muted);font-size:13px;margin:0 0 6px}
+
+.list{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.term{border-top:1px solid var(--line);min-width:0}
+.term:first-child{border-top:0}
+.term-row{display:flex;align-items:flex-start;gap:8px;padding:12px 14px}
+.term-btn{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;cursor:pointer}
+.term-name{display:block;font-weight:600;font-size:16px}
+.term-short{display:block;color:var(--muted);font-size:14px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.term[open] .term-short{display:none}
+.star{flex:0 0 auto;border:0;background:none;cursor:pointer;padding:2px;color:var(--muted);line-height:0}
+.star[aria-pressed="true"]{color:var(--accent)}
+.detail{padding:0 14px 14px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;overflow-wrap:anywhere}
+.detail p{margin:0;max-width:65ch}
+.judge{background:var(--accent-soft);border-radius:8px;padding:10px 12px;font-size:14px}
+.judge b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:2px;font-weight:500}
+.cat-tag{font-family:var(--mono);font-size:11px;color:var(--muted)}
+mark{background:var(--accent-soft);color:inherit;border-radius:2px}
+
+.empty{border:1px dashed var(--line);border-radius:12px;padding:28px 18px;text-align:center;color:var(--muted);display:grid;gap:8px;justify-items:center}
+.empty h3{margin:0;color:var(--fg);font-family:var(--display);font-size:20px;text-transform:uppercase}
+.empty p{margin:0;max-width:44ch}
+
+.review{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px;margin-bottom:12px}
+.review h3{margin:0;font-family:var(--display);font-size:22px;text-transform:uppercase}
+.review .meta{font-size:13px;color:var(--muted)}
+.modes{overflow-x:auto}
+.modes table{border-collapse:collapse;width:100%;font-size:13px}
+.modes th,.modes td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.modes th{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.modes td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.verdict{border-left:3px solid var(--accent);padding-left:10px;font-weight:500}
+.term-links{display:flex;flex-wrap:wrap;gap:6px}
+.term-links button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer}
+.review a{color:var(--accent)}
+.review{min-width:0}
+.r-head{display:grid;gap:2px}
+.plat{justify-self:start;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--fg);color:var(--bg);border-radius:4px;padding:2px 6px;margin-bottom:4px}
+.modes table{min-width:0}
+.findings{display:grid;gap:4px}
+.fgroup{border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+.fgroup h4{margin:0 0 6px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.fgroup ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fgroup li{display:grid;gap:6px;min-width:0}
+.fgroup p{margin:0;font-size:14.5px}
+.src{font-weight:500;text-decoration:none}
+.seen{font-size:13px;color:var(--muted)}
+.seen b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;margin-bottom:2px}
+.seen a{color:var(--accent)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--chip);border-radius:12px;padding:4px;margin-top:4px}
+.seg button{border:0;background:none;border-radius:9px;padding:9px 8px;font-weight:600;font-size:15px;cursor:pointer;color:var(--muted)}
+.seg button span{font-weight:500;font-size:12.5px;opacity:.8;margin-left:2px}
+.seg button[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.seg-note{margin:10px 0 0;color:var(--muted);font-size:14px;max-width:65ch}
+.year{margin:18px 0 8px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:500}
+.rlist{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.rrow{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;border-top:1px solid var(--line);color:inherit;text-decoration:none;min-width:0}
+.rrow:first-child{border-top:0}
+.rrow:active{background:var(--chip)}
+.rrow svg{flex:0 0 auto;color:var(--muted)}
+.rrow-main{flex:1;min-width:0;display:grid;gap:2px}
+.rrow-when{color:var(--muted)}
+.rrow-tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.rrow-name{font-weight:600;font-size:16px;line-height:1.3}
+.rrow-stat{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rrow-date{flex:0 0 auto;font-size:12px;color:var(--muted);text-align:right;max-width:5.5em}
+.backbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hdr,56px));z-index:4;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg);padding-block:8px;margin-bottom:6px}
+.backbtn{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px 7px 10px;font-weight:600;font-size:14px;cursor:pointer}
+.pos{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.jump::-webkit-scrollbar{display:none}
+.jump button{flex:0 0 auto;border:0;background:var(--chip);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:500;cursor:pointer;white-space:nowrap}
+.fgroup{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--hdr,56px) + 60px)}
+.pending{border:1px dashed var(--line);border-radius:8px;padding:10px 12px;font-size:14px;color:var(--muted)}
+.pending b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);font-weight:500;margin-bottom:2px}
+.rrow-stat.is-pending{color:var(--warn)}
+.rd{display:grid;gap:18px;padding-block:6px 4px}
+.rd-head{display:grid;gap:4px}
+.rd-meta{margin:0;font-size:13px;color:var(--muted)}
+.rd-head h3{margin:0;font-family:var(--body);font-weight:600;font-size:26px;line-height:1.2;text-wrap:balance}
+.rd-sub{margin:0;font-size:13px;color:var(--muted)}
+.rd-lede{margin:0;font-size:17px;line-height:1.6;max-width:65ch}
+.rd .modes table{font-size:14px}
+.rd .modes th{font-family:var(--body);font-size:12px;letter-spacing:0;text-transform:none;font-weight:600}
+.rd-sec{display:grid;gap:6px}
+.rd-sec h4{margin:0;font-size:17px;font-weight:600}
+.rd-sec p{margin:0;font-size:16px;line-height:1.7;max-width:65ch}
+.tlink{display:inline;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.rd-hint{margin:0;font-size:13px;color:var(--muted)}
+.rd .src{font-weight:600;color:var(--accent);text-decoration:none}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.pager a{display:grid;gap:2px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;color:inherit;text-decoration:none;font-weight:600;font-size:14px;line-height:1.3;min-width:0}
+.pager a.older{text-align:right}
+.pager small{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:500}
+
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+nav.tabs .inner{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--tabbar)}
+nav.tabs a{display:grid;place-items:center;align-content:center;gap:3px;text-decoration:none;color:var(--muted);font-size:11.5px;font-weight:500}
+nav.tabs a[aria-current="page"]{color:var(--accent)}
+nav.tabs svg{display:block}
+@media (prefers-reduced-motion:no-preference){.detail{animation:in .18s ease-out}@keyframes in{from{opacity:.4;transform:translateY(-3px)}to{opacity:1;transform:none}}}
+
+/* --- search results, filters, versions, diagrams, deeper explanations --- */
+.seg button span{margin-left:4px}
+.subseg{display:flex;gap:6px;margin-top:10px}
+.subseg button{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 10px;font-weight:600;font-size:13.5px;cursor:pointer;color:var(--muted)}
+.subseg button span{font-weight:500;opacity:.8;margin-left:3px}
+.subseg button[aria-selected="true"]{border-color:var(--fg);color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
+.fchips{margin-top:12px}
+.rrow-snip{font-size:13px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.detail .short b,.deep b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px;font-weight:500}
+.deep{display:grid}
+.dia{margin:0;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.dia svg{width:100%;max-width:440px;height:auto;justify-self:center;color:var(--fg)}
+.dia svg text{font-family:var(--body);font-size:12.5px;fill:var(--muted)}
+.dia svg text.sm{font-size:11px}
+.dia figcaption{font-size:13.5px;color:var(--muted);max-width:65ch}
+.has-dia{color:var(--muted);display:inline-block;vertical-align:-2px;margin-left:2px}
+.morebtn{border:0;background:none;padding:0;font:inherit;color:var(--accent);cursor:pointer;text-decoration:underline}
+.rd-sec .rlist{margin-top:2px}
+
+/* --- home, start-here path, console profiles, limited-detail label --- */
+.card{display:grid;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;color:inherit;text-decoration:none;min-width:0}
+.card h3{margin:0;font-family:var(--display);font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.01em}
+.card p{margin:0;color:var(--muted);font-size:14px;max-width:60ch}
+.card .go{font-weight:600;color:var(--accent);font-size:14px}
+.bar{height:6px;border-radius:999px;background:var(--chip);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.home{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.home .year{margin-top:16px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{display:grid;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;color:inherit;text-decoration:none;min-width:0}
+.tile b{font-weight:600;font-size:16px}
+.tile span{font-size:12.5px;color:var(--muted)}
+.recent{display:flex;flex-wrap:wrap;gap:6px}
+.recent button,.recent span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13.5px}
+.recent button{cursor:pointer}
+.step-head{display:grid;gap:2px;margin:20px 0 8px}
+.step-head .eyebrow{color:var(--accent)}
+.step-head h3{margin:0;font-size:18px;font-weight:600;text-wrap:balance}
+.step-head p{margin:0;color:var(--muted);font-size:14px;max-width:65ch}
+.term.done .term-name::after{content:"";display:inline-block;width:14px;height:14px;margin-left:6px;vertical-align:-2px;background:var(--good);-webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3.2"><path d="m5 12 5 5 9-10"/></svg>') center/contain no-repeat;mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3.2"><path d="m5 12 5 5 9-10"/></svg>') center/contain no-repeat}
+.facts{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.facts div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:10px 14px;border-top:1px solid var(--line);font-size:14.5px}
+.facts div:first-child{border-top:0}
+.facts dt{color:var(--muted);font-size:13px}
+.facts dd{margin:0}
+.facts{margin:0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:2px}
+.stat b{font-family:var(--mono);font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--muted)}
+.rd-sec ul{margin:0;padding-left:1.1em;display:grid;gap:6px;font-size:16px;line-height:1.6;max-width:65ch}
+.thin-note{margin:0;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--muted)}
+.thin-note b{color:var(--warn);font-weight:600}
+.thin-ic{display:inline-block;vertical-align:-2px;margin-left:5px;color:var(--muted);line-height:0}
+.hw-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 0}
+.hw-links a{color:var(--accent);font-weight:600;font-size:14px;text-decoration:none}
+
+/* --- side-by-side comparison --- */
+.cmp-links{display:grid;gap:8px;margin-bottom:8px}
+.cmp-link{display:flex;align-items:center;gap:10px;justify-content:space-between;border:1px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:10px 12px 10px 14px;color:inherit;text-decoration:none;font-weight:600;font-size:15px;min-width:0}
+.cmp-link span{display:grid;gap:2px;min-width:0}
+.cmp-link small{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.cmp-link svg{flex:0 0 auto;color:var(--accent)}
+.cmp-wrap{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.cmp{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+.cmp thead th{position:sticky;top:0;background:var(--surface);text-align:left;padding:12px 12px 10px;font-size:16px;border-bottom:1px solid var(--line);vertical-align:bottom}
+.cmp thead th+th,.cmp td+td{border-left:1px solid var(--line)}
+.cmp thead a{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.cmp tr.lab th{text-align:left;padding:10px 12px 2px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:500;border-top:1px solid var(--line)}
+.cmp tbody tr.lab:first-child th{border-top:0}
+.cmp td{padding:4px 12px 12px;vertical-align:top;overflow-wrap:anywhere;line-height:1.5}
+.cmode{display:grid;gap:0;padding:4px 0;border-top:1px dashed var(--line)}
+.cmode:first-child{border-top:0;padding-top:0}
+.cmode b{font-weight:600;font-size:13.5px}
+.cmode span{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.none{color:var(--muted);font-style:italic}
+.ctopic{gap:10px}
+.cside{display:grid;gap:4px;border-left:3px solid var(--line);padding-left:12px}
+.cside+.cside{border-left-color:var(--accent)}
+.ctag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cside p{margin:0;font-size:15.5px;line-height:1.65;max-width:65ch}
+
+/* --- key numbers --- */
+.kn{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.kcard{display:grid;align-content:start;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-width:0}
+.klab{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);overflow-wrap:anywhere}
+.kv{display:grid;gap:1px}
+.kv small{font-size:11.5px;color:var(--muted)}
+.kv b{font-size:16px;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kcard .none{font-size:14px}
+
+/* --- shrinking header --- */
+header{transition:transform .22s ease}
+header.hide{transform:translateY(calc(-100% - 1px))}
+.backbar{top:calc(env(safe-area-inset-top,0px) + var(--hdrvis,var(--hdr,56px)));transition:top .22s ease}
+
+/* --- term sheet --- */
+.sheet{position:fixed;inset:0;z-index:20}
+.sheet-bg{position:absolute;inset:0;background:rgba(8,10,14,.5);opacity:0;transition:opacity .2s}
+.sheet-panel{position:absolute;left:0;right:0;bottom:0;max-width:720px;margin:0 auto;max-height:86vh;max-height:86dvh;display:flex;flex-direction:column;background:var(--surface);border-radius:18px 18px 0 0;transform:translateY(100%);transition:transform .24s ease-out;box-shadow:0 -10px 30px rgba(0,0,0,.25);padding-bottom:env(safe-area-inset-bottom,0px)}
+.sheet.on .sheet-bg{opacity:1}
+.sheet.on .sheet-panel{transform:none}
+.sheet-grab{flex:0 0 auto;padding:8px 0 4px;display:grid;place-items:center;touch-action:none}
+.sheet-grab i{display:block;width:40px;height:4px;border-radius:2px;background:var(--line)}
+.sheet-body{overflow-y:auto;overscroll-behavior:contain;padding-top:4px;padding-bottom:22px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.sheet .detail{padding:0}
+.sheet-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sheet-top h3{margin:2px 0 0;font-size:22px;font-weight:600;line-height:1.25;text-wrap:balance}
+.sheet-acts{display:flex;gap:6px;flex:0 0 auto}
+.rbtn{border:1px solid var(--line);background:var(--bg);border-radius:999px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;color:var(--muted);padding:0}
+.rbtn[aria-pressed="true"]{color:var(--accent)}
+.gloss-btn{justify-self:start;border:0;background:none;padding:4px 0;color:var(--accent);font-weight:600;font-size:14px;cursor:pointer}
+html.lock{overflow:hidden}
+@media (prefers-reduced-motion:reduce){header,.backbar,.sheet-bg,.sheet-panel{transition:none}}
+
+/* --- photos --- */
+.rthumb{display:none;flex:0 0 auto;width:76px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--chip)}
+.rthumb.ok{display:block}
+.rthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.rphoto{display:none;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;max-width:100%;background:var(--chip);text-decoration:none}
+.rphoto.ok{display:block}
+.rphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.rphoto-cap{position:absolute;left:10px;bottom:10px;background:rgba(10,12,16,.72);color:#fff;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px}
+
+/* --- content updates --- */
+.upd-btn{justify-self:start;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;color:var(--accent);cursor:pointer}
+.toast{position:fixed;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:15;max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--fg);color:var(--bg);border-radius:12px;padding:12px 14px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast button{flex:0 0 auto;border:0;background:var(--accent);color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}
+</style>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <h1>DF <span>Dictionary</span></h1>
+      <div class="ft" aria-hidden="true">
+        <svg width="64" height="20" viewBox="0 0 64 20"><line x1="0" y1="10" x2="64" y2="10" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="2 2"/><polyline fill="none" stroke="var(--accent)" stroke-width="1.6" points="0,10 8,10 14,10 18,10 22,3 26,10 34,10 40,10 46,10 50,6 54,10 64,10"/></svg>
+        16.7ms
+      </div>
+    </div>
+    <div class="search" id="searchBox">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search terms and games" aria-label="Search terms and game reviews" autocomplete="off">
+    </div>
+    <div class="chips" id="chips" role="toolbar" aria-label="Filter by topic"></div>
+  </div>
+</header>
+
+<main><div class="wrap" id="view"></div></main>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-bg" data-sheet-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-grab" id="sheetGrab"><i></i></div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<nav class="tabs" aria-label="Sections"><div class="inner">
+  <a href="#home" data-tab="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="#glossary" data-tab="glossary"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h5"/></svg>Glossary</a>
+  <a href="#reviews" data-tab="reviews"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M6 14l3-3 3 2 5-5"/></svg>Reviews</a>
+  <a href="#saved" data-tab="saved"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>Saved</a>
+</div></nav>
+
+<!-- ============ DATA: glossary ============ -->
+<script id="glossary-data" type="application/json">
+__glossary__
+</script>
+
+<!-- ============ DATA: reviews ============
+Kept in source/data/reviews.json and source/data/glossary.json; the build step fills the two blocks below.
+Review shape:
+{"game":"","system":"Switch 2 | Switch 2 ports | Switch | PS5","date":"YYYY-MM-DD","platform":"","engine":"","reviewer":"",
+ "headline":"short stat line for the list","overview":"2-3 sentence summary",
+ "modes":[{"mode":"","resolution":"","fps":""}],
+ "findings":[{"cat":"frames|resolution|lighting|geometry|post|display|hardware|jargon","text":"Paragraph. Link glossary terms as [[label|Exact glossary term]]."}],
+ "family":"shared id that links the same game across consoles (string or list)","untag":["filter ids to exclude"],
+ "source":"https://..."}
+Glossary term shape: ["Name","One-line meaning","What DF is judging","Optional deeper explanation"]
+-->
+<script id="reviews-data" type="application/json">
+__reviews__
+</script>
+<script>
+/* Content updates. The app can download newer terms and reviews (data.json) without being rebuilt.
+   A downloaded copy is kept on the phone and used instead of the built-in data when it is newer. */
+(function(){
+  var meta = function(n){ var m = document.querySelector('meta[name="'+n+'"]'); return m ? m.content : ''; };
+  var built = meta('df-data-version');
+  window.DF_CONTENT = { built: built, version: built, url: meta('df-data-url').indexOf('__')===0 ? '' : meta('df-data-url'), fromUpdate: false };
+  try {
+    var c = JSON.parse(localStorage.getItem('df-content') || 'null');
+    if (c && c.version > built && Array.isArray(c.glossary) && Array.isArray(c.reviews)) {
+      document.getElementById('glossary-data').textContent = JSON.stringify(c.glossary);
+      document.getElementById('reviews-data').textContent = JSON.stringify(c.reviews);
+      window.DF_CONTENT.version = c.version; window.DF_CONTENT.fromUpdate = true;
+    }
+  } catch(e){}
+})();
+</script>
+
+<script>
+(function(){
+  const CATS = JSON.parse(document.getElementById('glossary-data').textContent);
+  const REVIEWS = JSON.parse(document.getElementById('reviews-data').textContent);
+  const SYSTEMS = ['Switch 2','Switch 2 ports','Switch','PS5'];
+  const TOPS = [{id:'Switch 2', subs:['Switch 2','Switch 2 ports']},{id:'Switch', subs:['Switch']},{id:'PS5', subs:['PS5']}];
+  const SUBLABEL = {'Switch 2':'Nintendo','Switch 2 ports':'Other publishers'};
+  const SUFFIX = {'PS5':'-ps5','Switch':'-switch','Switch 2 ports':'-s2p'};
+  const BLURB = {
+    'Switch 2':'Games published by Nintendo on Switch 2, plus how original Switch games improved on the new console.',
+    'Switch 2 ports':'Games from other publishers on Switch 2, usually compared with their PS5, PS4 or Xbox Series S versions.',
+    'Switch':'Games published by Nintendo, tested on the original Switch.',
+    'PS5':'PlayStation exclusives and major multiplatform games (no sports or military titles), tested on PS5 and PS5 Pro.'
+  };
+  const ALL = [];
+  CATS.forEach(c => c.terms.forEach(t => ALL.push({id: slug(t[0]), name:t[0], meaning:t[1], judge:t[2], deep:t[3]||'', cat:c.id, catName:c.name})));
+  const byName = new Map(ALL.map(t => [t.name.toLowerCase(), t]));
+
+  const state = {tab:'home', sub:null, review:null, recent:[], learned:new Set(), sys:'Switch 2', filter:'all', cat:'all', q:'', open:new Set(), saved:new Set(), more:new Set()};
+  try { const v = localStorage.getItem('df-sys'); if (SYSTEMS.includes(v)) state.sys=v; } catch(e){}
+  try { const s = JSON.parse(localStorage.getItem('df-saved') || '[]'); if (Array.isArray(s)) s.forEach(x => state.saved.add(x)); } catch(e){}
+  try { const s = JSON.parse(localStorage.getItem('df-recent') || '[]'); if (Array.isArray(s)) state.recent = s.slice(0,8); } catch(e){}
+  try { const s = JSON.parse(localStorage.getItem('df-learned') || '[]'); if (Array.isArray(s)) s.forEach(x => state.learned.add(x)); } catch(e){}
+  function looked(id){
+    state.recent = [id].concat(state.recent.filter(x=>x!==id)).slice(0,8); state.learned.add(id);
+    try { localStorage.setItem('df-recent', JSON.stringify(state.recent)); localStorage.setItem('df-learned', JSON.stringify([...state.learned])); } catch(e){}
+  }
+  function persist(){ try { localStorage.setItem('df-saved', JSON.stringify([...state.saved])); } catch(e){} }
+
+  const view = document.getElementById('view'), q = document.getElementById('q'), chips = document.getElementById('chips');
+
+  function slug(s){ return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+  function hl(s){
+    const e = esc(s); if (!state.q) return e;
+    const re = new RegExp('(' + esc(state.q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')','ig');
+    return e.replace(re,'<mark>$1</mark>');
+  }
+  const starSvg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>';
+  const starOff = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>';
+  const picSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="Has a diagram"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg>';
+  const thinIc = '<span class="thin-ic" role="img" aria-label="Limited detail" title="Limited detail"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span>';
+  const chev = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+  const back = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>';
+
+  /* ---------- Diagrams (drawn with theme tokens so they follow light and dark) ---------- */
+  const T = (x,y,s,a,c) => `<text x="${x}" y="${y}" text-anchor="${a||'middle'}"${c?` class="${c}"`:''}>${s}</text>`;
+  const svg = (h, body) => `<svg viewBox="0 0 320 ${h}" role="img">${body}</svg>`;
+  function cells(x,y,cols,rows,size,fn){ let o=''; for(let j=0;j<rows;j++) for(let i=0;i<cols;i++) o+=`<rect x="${x+i*size}" y="${y+j*size}" width="${size-1}" height="${size-1}" rx="1.5" ${fn(i,j)}/>`; return o; }
+  const A='fill="var(--accent)"', B='fill="currentColor" opacity=".4"', E='fill="none" stroke="var(--line)"';
+  function poly(cx,cy,r,n){ const p=[]; for(let k=0;k<n;k++){ const a=Math.PI*2*k/n - Math.PI/2 + (n===4?Math.PI/4:0); p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)); } return `<polygon points="${p.join(' ')}" fill="var(--accent-soft)" stroke="currentColor" stroke-width="1.4"/>`; }
+  const DIAGRAMS = {};
+  DIAGRAMS.checker = {cap:'Each frame draws only half the pixels in a checker pattern. The game fills the gaps using the previous frame, so two cheap frames add up to one full picture.', svg: svg(96,
+    cells(10,10,6,4,13,(i,j)=>(i+j)%2?E:A) + T(102,42,'+') + cells(120,10,6,4,13,(i,j)=>(i+j)%2?B:E) + T(212,42,'=') + cells(230,10,6,4,13,(i,j)=>(i+j)%2?B:A) +
+    T(49,80,'Frame 1') + T(159,80,'Frame 2') + T(269,80,'Full image'))};
+  DIAGRAMS.drs = {cap:'When a heavy scene would slow the game down, it quietly renders fewer pixels for a moment, then climbs back up. You trade a little sharpness for a steady frame rate.', svg: svg(118, (()=>{
+    const res=[1080,1080,900,720,720,900,1080,1080]; let o='';
+    res.forEach((r,i)=>{ const h=r/1080*58, x=20+i*36; o+=`<rect x="${x}" y="${88-h}" width="26" height="${h}" rx="2" ${r<1080?A:B}/>`+T(x+13,82-h,r+'p','middle','sm'); });
+    return o + `<line x1="14" y1="88.5" x2="306" y2="88.5" stroke="var(--line)"/>` + T(51,106,'calm') + T(159,106,'big explosion') + T(267,106,'calm');
+  })())};
+  DIAGRAMS.pacing = {cap:'Both rows show the same number of frames in the same time, so both count as 30fps. The top row feels smooth. The bottom row feels jerky because frames stay on screen for different lengths of time.', svg: svg(110, (()=>{
+    let o=T(10,13,'Even pacing: every frame lasts 33ms','start'), x=10;
+    for(let i=0;i<6;i++){ o+=`<rect x="${x}" y="20" width="46" height="20" rx="2" fill="var(--accent-soft)" stroke="var(--accent)"/>`+T(x+23,34,'33'); x+=48; }
+    o+=T(10,66,'Uneven pacing: 16ms, then 50ms, repeating','start'); x=10;
+    [16,50,16,50,16,50].forEach(ms=>{ const w=ms/33*48-2; o+=`<rect x="${x}" y="73" width="${w}" height="20" rx="2" fill="var(--chip)" stroke="currentColor" stroke-opacity=".5"/>`+T(x+w/2,87,ms); x+=w+2; });
+    return o;
+  })())};
+  DIAGRAMS.tearing = {cap:'Tearing happens when the game sends a new frame while the screen is halfway through drawing the old one, so the top and bottom don’t line up. V-sync makes the game wait, so the screen always shows one whole frame.', svg: svg(118,
+    `<rect x="14" y="8" width="134" height="84" rx="5" fill="var(--surface)" stroke="currentColor" stroke-width="1.4"/><rect x="60" y="9" width="20" height="40" ${B}/><rect x="80" y="49" width="20" height="42" ${B}/><line x1="14" y1="49" x2="148" y2="49" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3"/>` +
+    `<rect x="172" y="8" width="134" height="84" rx="5" fill="var(--surface)" stroke="currentColor" stroke-width="1.4"/><rect x="229" y="9" width="20" height="82" ${B}/>` +
+    T(81,108,'Tearing') + T(239,108,'With v-sync'))};
+  DIAGRAMS.vrr = {cap:'A normal screen refreshes on a fixed beat, so a frame that arrives late has to wait for the next beat. A VRR screen refreshes the moment each frame is ready, which hides small frame rate drops.', svg: svg(130, (()=>{
+    const fr=[22,66,98,152,188,244,286]; let o=T(10,13,'Normal 60Hz screen: frames wait','start');
+    for(let x=22;x<=300;x+=33) o+=`<line x1="${x}" y1="20" x2="${x}" y2="44" stroke="currentColor" stroke-opacity=".35" stroke-width="1.4"/>`;
+    fr.forEach(x=>o+=`<circle cx="${x}" cy="32" r="4.5" ${A}/>`);
+    o+=T(10,70,'VRR screen: refreshes on each frame','start');
+    fr.forEach(x=>o+=`<line x1="${x}" y1="77" x2="${x}" y2="101" stroke="currentColor" stroke-opacity=".35" stroke-width="1.4"/><circle cx="${x}" cy="89" r="4.5" ${A}/>`);
+    return o + T(310,124,'line = screen refresh, dot = new frame','end');
+  })())};
+  DIAGRAMS.temporal = {cap:'The game renders each frame at a low resolution, but shifts the sample points slightly every time. Combining several recent frames recovers detail no single frame has. When the game guesses the motion wrong, you see ghosting.', svg: svg(112,
+    cells(10,30,4,3,14,()=>E) + cells(24,20,4,3,14,()=>'fill="var(--surface)" stroke="var(--line)"') + cells(38,10,4,3,14,(i,j)=>(i===1&&j===1)||(i===2&&j===1)?B:'fill="var(--surface)" stroke="var(--line)"') +
+    `<path d="M112 38h56m-7-6 7 6-7 6" fill="none" stroke="var(--accent)" stroke-width="1.6"/>` +
+    cells(186,6,16,10,7,(i,j)=>{const dx=i-7.5,dy=j-4.5;return dx*dx/14+dy*dy/7<1?B:E;}) +
+    T(70,94,'Low-res frames') + T(242,94,'One sharper image'))};
+  DIAGRAMS.lod = {cap:'The same object exists in several versions. Up close you get the detailed one. Far away the game swaps in a simpler one, because you can’t see the difference. Pop-in is when you catch that swap happening.', svg: svg(114,
+    poly(52,44,34,18) + poly(160,44,22,8) + poly(262,44,12,4) +
+    `<path d="M20 92h280m-7-5 7 5-7 5" fill="none" stroke="var(--line)" stroke-width="1.4"/>` +
+    T(60,108,'Near: detailed') + T(160,108,'Mid') + T(262,108,'Far: simple'))};
+  DIAGRAMS.ssr = {cap:'Screen-space reflections can only copy what is already visible on screen, so anything outside the frame is missing from the reflection. Ray-traced reflections follow the light properly, so off-screen objects appear too.', svg: svg(156, (()=>{
+    const p = (x,rt) => `<circle cx="${x+104}" cy="14" r="8" fill="none" stroke="currentColor" stroke-dasharray="3 2"/>` +
+      `<rect x="${x}" y="28" width="140" height="86" rx="5" fill="var(--surface)" stroke="currentColor" stroke-width="1.4"/>` +
+      `<rect x="${x+24}" y="42" width="30" height="28" rx="2" ${A}/><line x1="${x+6}" y1="72" x2="${x+134}" y2="72" stroke="currentColor" stroke-opacity=".5"/>` +
+      `<rect x="${x+24}" y="74" width="30" height="24" rx="2" fill="var(--accent)" opacity=".35"/>` +
+      (rt ? `<circle cx="${x+104}" cy="94" r="8" fill="currentColor" opacity=".35"/>` : `<circle cx="${x+104}" cy="94" r="8" fill="none" stroke="var(--line)" stroke-dasharray="2 2"/>`+T(x+104,97.5,'?'));
+    return p(10,false) + p(170,true) + T(98,18,'off-screen moon','end') + T(80,132,'Screen-space') + T(80,148,'moon missing') + T(240,132,'Ray traced') + T(240,148,'moon reflected');
+  })())};
+  DIAGRAMS.aa = {cap:'A diagonal edge has to be drawn with square pixels, which makes a staircase. Anti-aliasing shades the pixels along the edge with in-between colors, so from normal viewing distance the line looks smooth.', svg: svg(104, (()=>{
+    const cov=(i,j)=>{ let c=0; for(let a=0;a<4;a++) for(let b=0;b<4;b++){ const x=i+(a+.5)/4, y=j+(b+.5)/4; if (y > 6.2 - x*0.55) c++; } return c/16; };
+    const grid=(x0,soft)=>{ let o=''; for(let j=0;j<7;j++) for(let i=0;i<12;i++){ const c=cov(i,j), op = soft ? c : (cov(i,j)>=.5?1:0); o+=`<rect x="${x0+i*11}" y="${6+j*11}" width="10" height="10" rx="1" fill="var(--line)" opacity=".5"/>`+(op>0?`<rect x="${x0+i*11}" y="${6+j*11}" width="10" height="10" rx="1" fill="var(--accent)" opacity="${op.toFixed(2)}"/>`:''); } return o; };
+    return grid(12,false) + grid(176,true) + T(78,98,'No anti-aliasing') + T(242,98,'With anti-aliasing');
+  })())};
+  DIAGRAMS.rt = {cap:'Rasterization flattens each shape onto the screen, which is fast but knows nothing about how light travels. Ray tracing follows rays from the camera into the scene and on toward the light, so it can tell what is lit, shadowed or reflected.', svg: svg(126,
+    `<circle cx="18" cy="52" r="5" fill="currentColor"/><line x1="56" y1="14" x2="56" y2="90" stroke="currentColor" stroke-width="1.6"/><polygon points="104,22 138,60 100,82" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/><path d="M18 52 104 22M18 52 138 60M18 52 100 82" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 3" fill="none"/><polygon points="56,35.3 56,54.2 56,65.9" stroke="var(--accent)" stroke-width="4"/>` +
+    `<circle cx="184" cy="52" r="5" fill="currentColor"/><line x1="170" y1="92" x2="312" y2="92" stroke="currentColor" stroke-opacity=".5"/><circle cx="292" cy="20" r="8" fill="var(--accent)"/><rect x="262" y="60" width="26" height="32" rx="2" fill="var(--accent-soft)" stroke="currentColor" stroke-opacity=".5"/><path d="M184 52 234 92 292 20" fill="none" stroke="var(--accent)" stroke-width="1.6"/><path d="M184 52 250 92" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.4"/><path d="M250 92 268 62" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.4" stroke-dasharray="3 3"/>` +
+    T(56,9,'screen') + T(80,120,'Rasterization') + T(242,120,'Ray tracing') + T(302,38,'light'))};
+  DIAGRAMS.framegen = {cap:'The console renders the solid frames. The dashed ones are created in between by estimating motion. You see twice as many frames, but the game only reacts to your input on the real ones.', svg: svg(86, (()=>{
+    let o=''; for(let i=0;i<5;i++){ const x=12+i*61, real=i%2===0; o+=`<rect x="${x}" y="10" width="52" height="38" rx="4" ${real?'fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"':'fill="none" stroke="currentColor" stroke-opacity=".6" stroke-dasharray="4 3"'}/>`+T(x+26,33,real?'real':'extra')+`<circle cx="${x+26}" cy="62" r="3" ${real?A:'fill="none" stroke="var(--line)"'}/>`; }
+    return o + T(160,82,'dots = frames that react to your input');
+  })())};
+  DIAGRAMS.hdr = {cap:'A standard picture tops out at a modest brightness, so the sun and a white wall end up looking about the same. HDR gives the screen far more room at the bright end, so highlights can stand out while shadows stay dark.', svg: svg(92,
+    `<defs><linearGradient id="dfg"><stop offset="0" stop-color="#000"/><stop offset=".25" stop-color="var(--muted)"/><stop offset="1" stop-color="var(--accent)"/></linearGradient><linearGradient id="dfs"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="var(--muted)"/></linearGradient></defs>` +
+    T(10,14,'Standard (SDR): about 100 nits','start') + `<rect x="10" y="20" width="72" height="16" rx="3" fill="url(#dfs)" stroke="var(--line)"/>` +
+    T(10,58,'HDR: 1,000 nits or more','start') + `<rect x="10" y="64" width="300" height="16" rx="3" fill="url(#dfg)" stroke="var(--line)"/>` + T(310,58,'brighter →','end'))};
+  DIAGRAMS.latency = {cap:'Your button press passes through several stages before you see the result, and each one adds a few milliseconds. Input lag is the total. A higher frame rate shortens the middle stages, which is why 60fps feels more responsive than 30.', svg: svg(84, (()=>{
+    const L=['Button','Game','Drawing','TV']; let o='';
+    L.forEach((t,i)=>{ const x=8+i*78; o+=`<rect x="${x}" y="12" width="64" height="30" rx="5" fill="var(--surface)" stroke="currentColor" stroke-opacity=".6"/>`+T(x+32,31,t)+(i<3?`<path d="M${x+66} 27h9m-4-4 4 4-4 4" fill="none" stroke="var(--accent)" stroke-width="1.5"/>`:''); });
+    return o + `<path d="M8 56v6h298v-6" fill="none" stroke="var(--accent)" stroke-width="1.4"/>` + T(157,80,'total = input lag');
+  })())};
+  const DIAGRAM_FOR = {
+    'Anti-aliasing (AA)':'aa', 'Aliasing / jaggies':'aa', 'Ray tracing (RT)':'rt', 'Rasterization':'rt', 'Frame generation':'framegen',
+    'HDR (high dynamic range)':'hdr', 'Nits':'hdr', 'Input latency / input lag':'latency', 'End-to-end latency':'latency',
+    'Checkerboard rendering (CBR)':'checker', 'Dynamic resolution scaling (DRS)':'drs', 'Frame pacing':'pacing',
+    'Screen tearing':'tearing', 'V-sync':'tearing', 'VRR (variable refresh rate)':'vrr',
+    'Temporal upscaling / reconstruction':'temporal', 'Ghosting / trails':'temporal',
+    'Level of detail (LOD)':'lod', 'Pop-in':'lod', 'Screen-space reflections (SSR)':'ssr', 'RT reflections':'ssr'
+  };
+  function diagramFor(t){ const d = DIAGRAMS[DIAGRAM_FOR[t.name]]; return d ? `<figure class="dia">${d.svg}<figcaption>${esc(d.cap)}</figcaption></figure>` : ''; }
+
+  /* ---------- Reviews: ids, search text, tags, families ---------- */
+  const sysOf = r => r.system || 'Switch 2';
+  function plain(t){ return (t||'').replace(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g,'$1'); }
+  function termsIn(r){ const out=[]; (r.findings||[]).forEach(g=>{ const re=/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g; let m; while((m=re.exec(g.text||''))) out.push((m[2]||m[1]).toLowerCase()); }); return out; }
+  const SORTED = REVIEWS.slice().sort((a,b)=> (b.date||'').localeCompare(a.date||''));
+  const FAM = new Map();
+  SORTED.forEach(r => {
+    r.id = 'r-' + slug(r.game) + (SUFFIX[sysOf(r)]||'');
+    if (!r._photo && r.image) r._photo = r.image;
+    if (!r._photo && r.video && !r.thumbHasPerson) r._photo = 'yt:' + r.video; // fallback when no review-page photo was found at build time
+    r._terms = new Set(termsIn(r));
+    r._body = [r.overview].concat((r.findings||[]).map(g=>plain(g.text))).join(' ');
+    r._text = [r.game, r.engine, r.platform, sysOf(r), r.headline, r._body, [...r._terms].join(' ')].join(' \n ').toLowerCase();
+    [].concat(r.family||[]).forEach(f => { if(!FAM.has(f)) FAM.set(f,[]); FAM.get(f).push(r); });
+  });
+  function versionsOf(r){ const out=[]; [].concat(r.family||[]).forEach(f => (FAM.get(f)||[]).forEach(x => { if (x!==r && !out.includes(x)) out.push(x); })); return out; }
+
+  const has = (r, ...names) => names.some(n => r._terms.has(n.toLowerCase()));
+  const fpsHas = (r, n) => { const re = new RegExp('(^|\\D)'+n+'(?![\\ds])'); return (r.modes||[]).some(m=>re.test(m.fps||'')) || new RegExp('(^|\\D)'+n+'fps').test(r.headline||''); };
+  const FILTERS = [
+    {id:'60', label:'60fps', t:r=>fpsHas(r,60)},
+    {id:'40', label:'40fps mode', t:r=>fpsHas(r,40) || has(r,'40fps mode')},
+    {id:'rt', label:'Ray tracing', t:r=>has(r,'Ray tracing (RT)','RTGI','RT reflections','RT shadows','RTAO','Path tracing (PT)')},
+    {id:'dlss', label:'DLSS', t:r=>has(r,'DLSS') || /\bDLSS\b/.test(r._body)},
+    {id:'pssr', label:'PSSR', t:r=>has(r,'PSSR') || /\bPSSR\b/.test(r._body)},
+    {id:'fsr', label:'FSR', t:r=>has(r,'FSR') || /\bFSR\b/.test(r._body)},
+    {id:'drs', label:'Dynamic resolution', t:r=>has(r,'Dynamic resolution scaling (DRS)')},
+    {id:'ue5', label:'Unreal Engine 5', t:r=>/Unreal Engine 5/i.test(r.engine||'') || has(r,'Unreal Engine 5 (UE5)','Lumen','Nanite')},
+    {id:'fg', label:'Frame generation', t:r=>has(r,'Frame generation') || /frame generation/i.test(r._body)},
+    {id:'vrr', label:'VRR / 120Hz', t:r=>has(r,'VRR (variable refresh rate)','120Hz mode','VRR window')},
+    {id:'stutter', label:'Stutter', t:r=>has(r,'Stutter / hitch','Traversal stutter','Shader compilation stutter')},
+    {id:'pro', label:'PS5 Pro', t:r=>has(r,'PS5 Pro') || /PS5 Pro|\bthe Pro\b|\bon Pro\b/.test(r._body+' '+(r.headline||''))}
+  ];
+  const tagged = (r, f) => !(r.untag||[]).includes(f.id) && f.t(r);
+  function listFor(sys){
+    const f = FILTERS.find(x=>x.id===state.filter);
+    return SORTED.filter(r => sysOf(r)===sys && (!f || tagged(r,f)));
+  }
+
+  /* ---------- Glossary ---------- */
+  function seenIn(t){
+    const games = SORTED.filter(r=>r._terms.has(t.name.toLowerCase()));
+    if (!games.length) return '';
+    const all = state.more.has(t.id), shown = all ? games : games.slice(0,6);
+    return `<div class="seen"><b>Seen in ${games.length} ${games.length===1?'review':'reviews'}</b>${shown.map(r=>`<a href="#${r.id}">${esc(r.game)}</a>`).join(', ')}${games.length>shown.length?` <button class="morebtn" data-more="${t.id}">and ${games.length-shown.length} more</button>`:''}</div>`;
+  }
+  function termHTML(t, showCat){
+    const open = state.open.has(t.id), saved = state.saved.has(t.id);
+    return `<div class="term${showCat==='path'&&state.learned.has(t.id)?' done':''}" id="t-${t.id}" ${open?'open':''}>
+      <div class="term-row">
+        <button class="term-btn" data-toggle="${t.id}" aria-expanded="${open}">
+          <span class="term-name">${hl(t.name)}${DIAGRAM_FOR[t.name]?` <span class="has-dia">${picSvg}</span>`:''}</span>
+          <span class="term-short">${hl(t.meaning)}</span>
+        </button>
+        <button class="star" data-star="${t.id}" aria-pressed="${saved}" aria-label="${saved?'Remove from':'Add to'} saved">${saved?starSvg:starOff}</button>
+      </div>
+      ${open ? `<div class="detail">
+        ${showCat===true?`<span class="cat-tag">${esc(t.catName)}</span>`:''}
+        <p class="short"><b>In short</b>${hl(t.meaning)}</p>
+        ${diagramFor(t)}
+        ${t.deep?`<div class="deep"><b>In more depth</b><p>${hl(t.deep)}</p></div>`:''}
+        <div class="judge"><b>What DF is judging</b>${hl(t.judge)}</div>
+        ${seenIn(t)}
+      </div>`:''}
+    </div>`;
+  }
+  function renderChips(){
+    const items = [{id:'all',name:'All'}].concat(CATS.map(c=>({id:c.id,name:c.name})));
+    chips.innerHTML = items.map(c=>`<button class="chip" data-cat="${c.id}" aria-pressed="${state.cat===c.id}">${esc(c.name)}</button>`).join('');
+  }
+  function renderGlossary(){
+    const cats = state.cat==='all' ? CATS : CATS.filter(c=>c.id===state.cat);
+    view.innerHTML = cats.map(c => `
+      <div class="section-head"><span class="eyebrow">${c.terms.length} terms</span><h2>${esc(c.name)}</h2><p>${esc(c.intro)}</p></div>
+      <div class="list">${c.terms.map(t=>termHTML(byName.get(t[0].toLowerCase()),false)).join('')}</div>`).join('');
+  }
+
+  /* ---------- Search across terms and reviews ---------- */
+  function snippet(r, ql){
+    const body = r._body, i = body.toLowerCase().indexOf(ql);
+    if (i < 0) return hl(r.headline||'');
+    const a = Math.max(0, body.lastIndexOf(' ', Math.max(0,i-50))), b = Math.min(body.length, i+ql.length+70);
+    return (a>0?'…':'') + hl(body.slice(a,b).trim()) + (b<body.length?'…':'');
+  }
+  function rowHTML(r, opts){
+    opts = opts||{};
+    return `<a class="rrow" href="#${r.id}">
+      ${r._photo && !opts.q ? `<span class="rthumb"><img class="ph" src="${photoSrc(r,'mq')}"${photoFallback(r,'mq')} alt="" decoding="async"></span>` : ''}
+      <span class="rrow-main">
+        <span class="rrow-tag">${esc(opts.sys ? sysOf(r) : (r.platform||''))}${opts.q||opts.nodate||!r.date ? '' : ` <span class="rrow-when">\u00b7 ${esc(fmtDate(r.date))}</span>`}</span>
+        <span class="rrow-name">${opts.q ? hl(r.game) : esc(r.game)}${r.thin && !opts.q ? thinIc : ''}</span>
+        ${opts.q ? `<span class="rrow-snip">${snippet(r, opts.q)}</span>` : `<span class="rrow-stat${r.pending?' is-pending':''}">${esc(r.headline||'')}</span>`}
+      </span>
+      ${chev}
+    </a>`;
+  }
+  function renderSearch(){
+    const ql = state.q.toLowerCase();
+    const terms = ALL.filter(t => (t.name+' '+t.meaning+' '+t.judge+' '+t.deep).toLowerCase().includes(ql) && (state.tab!=='glossary'||state.cat==='all'||t.cat===state.cat));
+    terms.sort((a,b)=> (b.name.toLowerCase().includes(ql)) - (a.name.toLowerCase().includes(ql)));
+    const revs = SORTED.filter(r => r._text.includes(ql));
+    revs.sort((a,b)=> (b.game.toLowerCase().includes(ql)) - (a.game.toLowerCase().includes(ql)));
+    const tBlock = terms.length ? `<h3 class="year">TERMS · ${terms.length}</h3><div class="list">${terms.map(t=>termHTML(t,true)).join('')}</div>` : '';
+    const rBlock = revs.length ? `<h3 class="year">REVIEWS · ${revs.length}</h3><div class="rlist">${revs.map(r=>rowHTML(r,{sys:true,q:ql})).join('')}</div>` : '';
+    const total = terms.length + revs.length;
+    view.innerHTML = `<p class="count">${total} ${total===1?'result':'results'} for “${esc(state.q)}”</p>` +
+      (total ? (state.tab==='reviews' ? rBlock + tBlock : tBlock + rBlock)
+        : `<div class="empty"><h3>No match</h3><p>Try a shorter word, or ask Claude to add this term or game.</p></div>`);
+  }
+
+  /* ---------- Review list and detail ---------- */
+  function fmtDate(d){
+    if (!d) return '';
+    try{
+      if (/^\d{4}-\d{2}$/.test(d)) return new Date(d+'-01T00:00:00').toLocaleDateString(undefined,{month:'short',year:'numeric'});
+      return new Date(d+'T00:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+    }catch(e){ return d; }
+  }
+  function renderReviewList(){
+    const SYS = SYSTEMS.filter(x=>SORTED.some(r=>sysOf(r)===x));
+    if (!SYS.includes(state.sys)) state.sys = SYS[0];
+    const top = TOPS.map(t=>({...t, subs:t.subs.filter(x=>SYS.includes(x))})).filter(t=>t.subs.length);
+    const cur = top.find(t=>t.subs.includes(state.sys));
+    const cnt = x => SORTED.filter(r=>sysOf(r)===x).length;
+    const inSys = SORTED.filter(r=>sysOf(r)===state.sys);
+    const avail = FILTERS.map(f=>({f, n:inSys.filter(r=>tagged(r,f)).length})).filter(x=>x.n>0);
+    if (!avail.some(x=>x.f.id===state.filter)) state.filter = 'all';
+    const list = listFor(state.sys);
+    const years = [...new Set(list.map(r=>(r.date||'').slice(0,4)))];
+    view.innerHTML = `<div class="section-head"><h2>DF tech reviews</h2></div>
+      <div class="seg" role="tablist" aria-label="Console">${top.map(t=>`<button role="tab" data-top="${esc(t.id)}" aria-selected="${t===cur}">${esc(t.id)} <span>${t.subs.reduce((n,x)=>n+cnt(x),0)}</span></button>`).join('')}</div>
+      ${cur.subs.length>1?`<div class="subseg" role="tablist" aria-label="Publisher">${cur.subs.map(x=>`<button role="tab" data-sys="${esc(x)}" aria-selected="${x===state.sys}">${esc(SUBLABEL[x]||x)} <span>${cnt(x)}</span></button>`).join('')}</div>`:''}
+      <p class="seg-note">${esc(BLURB[state.sys])}${list.some(r=>r.thin)?` Reviews marked ${thinIc} have limited detail.`:''}</p>
+      <p class="hw-links">${PROFILES.filter(p=>p.tabs.includes(state.sys)).map(p=>`<a href="#c-${p.id}">About the ${esc(p.name)} ›</a>`).join('')}</p>` +
+      years.map(y => `<h3 class="year">${esc(y)}</h3><div class="rlist">${list.filter(r=>(r.date||'').startsWith(y)).map(r=>rowHTML(r)).join('')}</div>`).join('');
+  }
+
+  const SECTION = {frames:'Frame rate', resolution:'Resolution and image quality', lighting:'Lighting', geometry:'Detail and textures', post:'Effects', display:'Display and HDR', hardware:'Hardware and loading', jargon:'The bigger picture'};
+  function linkify(txt){
+    return esc(txt).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m0, label, term) => {
+      const t = byName.get((term||label).toLowerCase());
+      return t ? `<button class="tlink" data-goto="${t.id}">${label}</button>` : label;
+    });
+  }
+  const notRep = v => !v || /^(not reported|\u2014|-|n\/a)$/i.test(String(v).trim());
+  function modeCards(r){
+    const ms = r.modes||[]; if (!ms.length) return '';
+    return `<div class="kn">${ms.map(m=>`<div class="kcard"><span class="klab">${esc(m.mode)}</span>
+      ${notRep(m.resolution)&&notRep(m.fps)?'<span class="none">Figures not reported</span>':''}
+      ${notRep(m.resolution)?'':`<div class="kv"><small>Resolution</small><b>${esc(m.resolution)}</b></div>`}
+      ${notRep(m.fps)?'':`<div class="kv"><small>Frame rate</small><b>${esc(m.fps)}</b></div>`}</div>`).join('')}</div>`;
+  }
+  /* Photos are chosen when the app is built (scripts/data.js) and arrive as r._photo:
+     the hero image from Digital Foundry's review page, or "yt:<id>" for a YouTube thumbnail
+     (only used when the thumbnail has no person in it). They load live and only appear once
+     loaded, so offline, or on the published web page, the layout simply goes without. */
+  const thumb = (id, size) => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/${size==='mq'?'mqdefault':size==='sd'?'sddefault':'maxresdefault'}.jpg`;
+  const isYt = r => /^yt:/.test(r._photo||'');
+  const photoSrc = (r, size) => isYt(r) ? thumb(r._photo.slice(3), size) : esc(r._photo);
+  function photoFallback(r, size){
+    if (isYt(r)) return size==='mq' ? '' : ` data-fallback="${thumb(r._photo.slice(3),'sd')}"`;
+    return r.video && !r.thumbHasPerson ? ` data-fallback="${thumb(r.video, size==='mq'?'mq':'sd')}"` : '';
+  }
+  function photoHTML(r){
+    if (!r._photo) return '';
+    const yt = isYt(r), href = yt ? `https://www.youtube.com/watch?v=${encodeURIComponent(r._photo.slice(3))}` : (r._photoPage||r.source||'');
+    const inner = `<img class="ph" src="${photoSrc(r)}"${photoFallback(r)} alt="${esc(r.game)}">${href?`<span class="rphoto-cap">${yt?'\u25b6 Watch DF\u2019s video':(r._photoPage||/digitalfoundry\.net/.test(r.source||''))?'Read DF\u2019s review \u2197':'Read the coverage \u2197'}</span>`:''}`;
+    return href ? `<a class="rphoto" href="${esc(href)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="rphoto">${inner}</div>`;
+  }
+  document.addEventListener('load', e => { const t = e.target; if (t && t.classList && t.classList.contains('ph')) { if (t.naturalWidth > 130) t.closest('.rphoto,.rthumb')?.classList.add('ok'); } }, true);
+  document.addEventListener('error', e => { const t = e.target; if (t && t.classList && t.classList.contains('ph') && t.dataset.fallback) { const f = t.dataset.fallback; delete t.dataset.fallback; t.src = f; } }, true);
+  let peers = [], peerIdx = -1;
+  function renderReviewDetail(r){
+    const order = CATS.map(c=>c.id);
+    const f = (r.findings||[]).some(g=>g.title) ? (r.findings||[]) : (r.findings||[]).slice().sort((a,b)=>order.indexOf(a.cat)-order.indexOf(b.cat));
+    state.sys = sysOf(r);
+    peers = listFor(state.sys);
+    if (!peers.includes(r)) { state.filter='all'; peers = listFor(state.sys); }
+    const i = peerIdx = peers.indexOf(r), newer = peers[i-1], older = peers[i+1];
+    const fl = FILTERS.find(x=>x.id===state.filter);
+    const others = versionsOf(r);
+    view.innerHTML = `<div class="backbar"><button class="backbtn" data-back>${back}${esc(conLabel(r))}</button><span class="pos">${fl?esc(fl.label)+' · ':''}${i+1} of ${peers.length}</span></div>
+      <article class="rd">
+        <div class="rd-head">
+          <p class="rd-meta">${[sysOf(r), r.platform, fmtDate(r.date)].filter(Boolean).map(esc).join(' · ')}</p>
+          <h3>${esc(r.game)}</h3>
+          ${r.engine||r.reviewer?`<p class="rd-sub">${[r.reviewer?'Reviewed by '+r.reviewer:'', r.engine?'Engine: '+r.engine:''].filter(Boolean).map(esc).join(' · ')}</p>`:''}
+        </div>
+        ${photoHTML(r)}
+        ${modeCards(r)}
+        ${r.overview?`<p class="rd-lede">${esc(r.overview)}</p>`:''}
+        ${r.thin?`<p class="thin-note"><b>Limited detail.</b> This entry is based on a short news summary of DF’s review, so some figures and findings are missing.</p>`:''}
+        ${others.length?`<section class="rd-sec"><h4>Same game on other consoles</h4>
+          <div class="cmp-links">${others.map(x=>`<a class="cmp-link" href="#cmp-${r.id.slice(2)}--${x.id.slice(2)}"><span><small>Compare side by side</small>${esc(conLabel(r))} vs ${esc(conLabel(x))}${x.game!==r.game?` · ${esc(x.game)}`:''}</span>${chev}</a>`).join('')}</div>
+          <div class="rlist">${others.map(x=>rowHTML(x,{sys:true,nodate:true})).join('')}</div></section>`:''}
+        ${f.map(g=>`<section class="rd-sec"><h4>${esc(g.title||SECTION[g.cat]||g.cat)}</h4><p>${linkify(g.text||'')}</p></section>`).join('')}
+        <p class="rd-hint">Underlined words open their glossary entry. Swipe left or right for the next review.</p>
+        ${r.source?`<a class="src" href="${esc(r.source)}" target="_blank" rel="noopener">${/youtu/.test(r.source)?"Watch DF's video":/digitalfoundry\.net/.test(r.source)?"Read DF's full review":"Read the coverage"} ↗</a>`:''}
+        ${(r.extraSources||[]).map(u=>`<a class="src" href="${esc(u)}" target="_blank" rel="noopener">Read the coverage of the update \u2197</a>`).join('')}
+      </article>
+      <div class="pager">
+        ${newer?`<a href="#${newer.id}" data-step="-1"><small>Newer</small>${esc(newer.game)}</a>`:'<span></span>'}
+        ${older?`<a href="#${older.id}" data-step="1" class="older"><small>Older</small>${esc(older.game)}</a>`:'<span></span>'}
+      </div>`;
+  }
+  /* Moving between reviews replaces the current history entry, so Back always returns to the list. */
+  function step(d){
+    const next = peers[peerIdx + d]; if (!next) return false;
+    history.replaceState(null, '', '#' + next.id);
+    state.review = next.id; render(); window.scrollTo(0,0);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { const a = view.querySelector('.rd'); if (a) a.animate([{opacity:.3, transform:`translateX(${d*24}px)`},{opacity:1, transform:'none'}], {duration:180, easing:'ease-out'}); }
+    return true;
+  }
+
+  /* ---------- Start-here path ---------- */
+  const PATH = [
+    {title:'The two numbers DF always gives', note:'Every review comes down to how many pixels and how many frames. Start with what those numbers mean.', terms:['Frame rate (fps)','Native resolution','Internal / base resolution','Performance / Quality mode']},
+    {title:'Why smooth is more than a number', note:'Two games can both say 30fps and feel completely different. These terms explain why.', terms:['Frame time','Frame pacing','Stutter / hitch','Screen tearing','VRR (variable refresh rate)']},
+    {title:'How games get a sharp picture cheaply', note:'Almost no big game renders every pixel any more. This is the toolbox they use instead.', terms:['Dynamic resolution scaling (DRS)','Aliasing / jaggies','TAA (temporal AA)','Temporal upscaling / reconstruction','DLSS','PSSR']},
+    {title:'Light', note:'Lighting is where most of the graphics power goes, and where ray tracing comes in.', terms:['Rasterization','Ray tracing (RT)','Global illumination (GI)','Screen-space reflections (SSR)']},
+    {title:'Detail, and what limits it', note:'What you see in the distance, and which part of the console is holding a game back.', terms:['Level of detail (LOD)','Pop-in','CPU','GPU','Bottleneck']}
+  ].map(s => ({...s, terms: s.terms.map(n => byName.get(n.toLowerCase())).filter(Boolean)}));
+  const PATH_ALL = PATH.flatMap(s => s.terms);
+  const pathDone = () => PATH_ALL.filter(t => state.learned.has(t.id)).length;
+  function subBar(label, fallback, right){ return `<div class="backbar"><button class="backbtn" data-back="${fallback}">${back}${esc(label)}</button><span class="pos">${right||''}</span></div>`; }
+  function renderStart(){
+    const done = pathDone();
+    view.innerHTML = subBar('Home','home', `${done} of ${PATH_ALL.length} opened`) +
+      `<div class="section-head"><h2>Start here</h2><p>${PATH_ALL.length} terms, in order, that unlock most of what Digital Foundry says. Open each one to tick it off.</p></div>
+       <div class="bar" aria-hidden="true"><i style="width:${Math.round(done/PATH_ALL.length*100)}%"></i></div>` +
+      PATH.map((s,i) => `<div class="step-head"><span class="eyebrow">Step ${i+1} of ${PATH.length}</span><h3>${esc(s.title)}</h3><p>${esc(s.note)}</p></div>
+        <div class="list">${s.terms.map(t=>termHTML(t,'path')).join('')}</div>`).join('');
+  }
+
+  /* ---------- Console profiles ---------- */
+  const PROFILES = [
+    {id:'switch-2', name:'Switch 2', tabs:['Switch 2','Switch 2 ports'], released:'June 2025',
+     lede:'A handheld you can dock. It is far stronger than the original Switch and has modern features like DLSS and ray tracing, but it runs on a small fraction of the power a PS5 uses.',
+     facts:[['Chip','Custom Nvidia processor with 8 CPU cores and a graphics chip that supports DLSS and ray tracing'],['Memory','12GB, shared'],['Screen','7.9-inch 1080p LCD, 120Hz, VRR and HDR'],['On a TV','Up to 4K at 60fps, or 1440p at 120fps'],['Storage','256GB, plus microSD Express cards']],
+     good:['DLSS rebuilds a clean picture from very low internal resolutions, which is how demanding ports fit at all.','Nintendo’s own games often run at 60fps at 1080p or higher when docked.','Original Switch games run at their best settings, and many have free or paid upgrades.'],
+     limits:['The processor is modest, so games that are heavy on simulation or crowds stay at 30fps.','Handheld mode has much less power, so internal resolutions drop sharply, sometimes to 360p before DLSS.','The built-in screen isn’t very bright, which limits HDR.']},
+    {id:'switch', name:'Switch', tabs:['Switch'], released:'March 2017',
+     lede:'A tablet-sized console built around a 2015 mobile chip. It was modest even at launch, so its best-looking games rely on art direction and careful engineering more than power.',
+     facts:[['Chip','Nvidia Tegra X1, a mobile processor from 2015'],['Memory','4GB, shared'],['Screen','6.2-inch 720p LCD (7-inch on the OLED model)'],['On a TV','Up to 1080p'],['Storage','32GB (64GB on the OLED model), plus microSD']],
+     good:['Nintendo’s own games are designed around the hardware and often run well.','Simple, clean art styles hide the low resolution.'],
+     limits:['Big games usually run at 30fps, with resolutions from 720p to 1080p docked and lower in handheld.','There is no modern upscaler, so low resolutions look soft and often have no anti-aliasing.','Limited memory speed and a slow processor cause frame rate drops and pop-in in open worlds.']},
+    {id:'ps5', name:'PS5', tabs:['PS5'], released:'November 2020',
+     lede:'Sony’s current home console. Its fast SSD changed loading times, and most games offer a choice between a sharper 30fps mode and a smoother 60fps mode.',
+     facts:[['Processor','8-core AMD Zen 2, up to 3.5GHz'],['Graphics','AMD chip based on RDNA 2, about 10.3 TFLOPS, with ray tracing'],['Memory','16GB, shared'],['Storage','Custom 825GB SSD (1TB on later models)'],['Output','4K, up to 120Hz, with VRR and HDR']],
+     good:['Loading is very fast, often a few seconds.','Most games have a 60fps performance mode, and many add a 40fps mode on 120Hz TVs.','Sony’s own studios regularly produce some of the cleanest-looking console games.'],
+     limits:['60fps modes in demanding games often render well below 1440p and look soft.','Ray tracing is limited, usually to one effect or to the 30fps mode.','It has no AI upscaler, so it relies on FSR, TSR or checkerboarding.']},
+    {id:'ps5-pro', name:'PS5 Pro', tabs:['PS5'], released:'November 2024', statFilter:'pro',
+     lede:'A mid-generation upgrade to the PS5. It has a much stronger graphics chip and an AI upscaler, but nearly the same processor.',
+     facts:[['Processor','Same 8-core Zen 2 as PS5, with an optional small speed boost'],['Graphics','About 45% faster than PS5, with stronger ray tracing'],['Upscaler','PSSR, Sony’s AI upscaler'],['Memory','16GB, plus 2GB extra for the system'],['Storage','2TB SSD']],
+     good:['PSSR gives 60fps modes a sharper, more stable picture.','Games can add ray-traced effects that the standard PS5 only manages at 30fps, or not at all.','Unpatched games with dynamic resolution or unlocked frame rates run closer to their maximum.'],
+     limits:['The processor is almost unchanged, so games limited by the CPU run about the same as on a PS5.','Results depend on each game’s patch. Some early PSSR implementations flickered or looked worse than the base console.']}
+  ];
+  function renderProfile(p){
+    const ul = a => `<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+    const pf = p.statFilter ? FILTERS.find(f=>f.id===p.statFilter) : null;
+    const f60 = FILTERS.find(f=>f.id==='60');
+    const stats = p.tabs.map(sys => { const all = SORTED.filter(r=>sysOf(r)===sys && (!pf || tagged(r,pf))); return {sys, all, n60: all.filter(r=>tagged(r,f60)).length}; }).filter(x=>x.all.length);
+    const pool = stats.flatMap(x=>x.all);
+    const top = FILTERS.filter(f=>!['60','pro'].includes(f.id)).map(f=>({f, n:pool.filter(r=>tagged(r,f)).length})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n).slice(0,6);
+    view.innerHTML = subBar('Back','reviews','') + `<article class="rd">
+      <div class="rd-head"><p class="rd-meta">Console profile · Released ${esc(p.released)}</p><h3>${esc(p.name)}</h3></div>
+      <p class="rd-lede">${esc(p.lede)}</p>
+      <dl class="facts">${p.facts.map(x=>`<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>
+      <section class="rd-sec"><h4>What it does well</h4>${ul(p.good)}</section>
+      <section class="rd-sec"><h4>Where it is limited</h4>${ul(p.limits)}</section>
+      ${stats.length?`<section class="rd-sec"><h4>What the reviews here show</h4>
+        <div class="stats">${stats.map(x=>`<div class="stat"><b>${x.all.length}</b><span>${esc(pf ? 'PS5 reviews that cover the Pro' : x.sys+' reviews')}</span></div><div class="stat"><b>${Math.round(x.n60/x.all.length*100)}%</b><span>of those have a 60fps mode or target</span></div>`).join('')}</div>
+        ${top.length?`<p class="rd-hint">Most mentioned in these reviews:</p><div class="recent">${top.map(x=>`<span>${esc(x.f.label)} · ${x.n}</span>`).join('')}</div>`:''}
+      </section>`:''}
+      <a class="src" href="#reviews" data-open-sys="${esc(p.tabs[0])}">See ${esc(p.tabs[0])} reviews ›</a>
+    </article>`;
+  }
+
+  /* ---------- Side-by-side comparison ---------- */
+  const conLabel = r => sysOf(r)==='Switch 2 ports' ? 'Switch 2' : sysOf(r);
+  const norm = x => (x||'').toLowerCase().replace(/[\u2019']/g,"'");
+  function keysOf(r){
+    const g = r.game, k = [g];
+    if (g.includes(': ')) k.push(g.split(': ').slice(1).join(': '));
+    return k.map(norm);
+  }
+  /* A review that covers several games (like the free Switch 2 updates) is narrowed to the one being compared. */
+  function focus(r, other){
+    const keys = keysOf(other), hit = t => keys.some(k => norm(t).includes(k));
+    const gameModes = (r.modes||[]).filter(m => hit(m.mode));
+    const modeNames = (r.modes||[]).map(m => m.mode);
+    let findings = r.findings||[], narrowed = false;
+    if (gameModes.length && findings.some(f=>f.title)) {
+      findings = findings.filter(f => !f.title || hit(f.title) || !modeNames.some(n => norm(f.title).includes(norm(n))));
+      narrowed = true;
+    }
+    const multi = !narrowed && (/ & /.test(r.game) || r.platform==='Free Switch 2 update');
+    const glance = narrowed && gameModes.length===1 ? [gameModes[0].resolution, gameModes[0].fps].filter(Boolean).join(' \u00b7 ') : (r.headline||'');
+    return {r, modes: gameModes.length ? gameModes : (r.modes||[]), findings, narrowed, multi, glance};
+  }
+  function renderCompare(a, b){
+    const A = focus(a, b), B = focus(b, a), S = [A, B];
+    const same = conLabel(a)===conLabel(b);
+    const head = x => same ? x.r.game : conLabel(x.r);
+    const modeList = x => x.modes.length ? x.modes.map(m=>`<div class="cmode"><b>${esc(m.mode)}</b><span>${esc(m.resolution)}</span><span>${esc(m.fps)}</span></div>`).join('') : '<span class="none">Not reported</span>';
+    const row = (label, fn) => `<tr class="lab"><th colspan="2">${esc(label)}</th></tr><tr>${S.map(x=>`<td>${fn(x)}</td>`).join('')}</tr>`;
+    const order = CATS.map(c=>c.id);
+    const cats = order.filter(c => S.some(x => x.findings.some(f=>f.cat===c)));
+    const topic = c => S.map(x => { const fs = x.findings.filter(f=>f.cat===c);
+      return `<div class="cside"><span class="ctag">${esc(head(x))}</span>${fs.length ? fs.map(f=>`<p>${linkify(f.text||'')}</p>`).join('') : '<p class="none">Not covered in this review.</p>'}</div>`; }).join('');
+    const notes = S.map(x => x.multi ? `<p class="thin-note"><b>Note.</b> The ${esc(head(x))} entry covers more than one game, so its figures and findings include all of them.</p>`
+      : x.r.thin ? `<p class="thin-note"><b>Limited detail.</b> The ${esc(head(x))} entry is based on a short news summary, so some figures are missing.</p>` : '').join('');
+    view.innerHTML = subBar('Back','reviews','') + `<article class="rd">
+      <div class="rd-head"><p class="rd-meta">Side by side</p><h3>${esc(same ? a.game.split(' \u2013 ')[0] : (a.game.length<=b.game.length ? a.game : b.game))}</h3>
+        <p class="rd-sub">${esc(conLabel(a))} vs ${esc(conLabel(b))}</p></div>
+      ${notes}
+      <div class="cmp-wrap"><table class="cmp">
+        <thead><tr>${S.map(x=>`<th><a href="#${x.r.id}">${esc(head(x))}</a></th>`).join('')}</tr></thead>
+        <tbody>
+          ${row('At a glance', x=>esc(x.glance))}
+          ${row('Modes', modeList)}
+          ${row('Engine', x=>x.r.engine?esc(x.r.engine):'<span class="none">Not reported</span>')}
+          ${row('Reviewed', x=>esc(fmtDate(x.r.date)))}
+          ${row('DF\u2019s take', x=>esc(x.r.overview||''))}
+        </tbody>
+      </table></div>
+      ${cats.map(c=>`<section class="rd-sec ctopic"><h4>${esc(SECTION[c]||c)}</h4>${topic(c)}</section>`).join('')}
+      <p class="rd-hint">Tap a console name at the top of the table to open its full review.</p>
+    </article>`;
+  }
+
+  /* ---------- Content updates ---------- */
+  const CONTENT = window.DF_CONTENT || {};
+  const canUpdate = () => !!(CONTENT.url && window.Capacitor);
+  function fmtStamp(v){ try { const d = new Date(v.length>10 ? v : v+'T00:00:00'); return isNaN(d) ? v : d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}); } catch(e){ return v; } }
+  const toastEl = document.createElement('div'); toastEl.className = 'toast'; toastEl.hidden = true; document.body.appendChild(toastEl);
+  let toastT = 0;
+  function toast(html, ms){ toastEl.innerHTML = html; toastEl.hidden = false; clearTimeout(toastT); if (ms) toastT = setTimeout(()=>{ toastEl.hidden = true; }, ms); }
+  let checking = false;
+  function checkUpdates(manual){
+    if (!canUpdate() || checking) return; checking = true;
+    if (manual) toast('Checking for new content\u2026');
+    const ctl = new AbortController(); const t = setTimeout(()=>ctl.abort(), 15000);
+    fetch(CONTENT.url + (CONTENT.url.includes('?')?'&':'?') + 't=' + Date.now(), {cache:'no-store', signal:ctl.signal})
+      .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
+      .then(d => {
+        if (!d || typeof d.version!=='string' || !Array.isArray(d.reviews) || !Array.isArray(d.glossary)) throw new Error('bad file');
+        if (!(d.version > CONTENT.version)) { if (manual) toast('You already have the latest content.', 2500); return; }
+        localStorage.setItem('df-content', JSON.stringify(d));
+        const added = d.reviews.length - SORTED.length;
+        toast(`<span>New content is ready${added>0?` \u00b7 ${added} new review${added===1?'':'s'}`:''}.</span><button data-apply-update>Show it</button>`);
+      })
+      .catch(() => { if (manual) toast('Couldn\u2019t reach the update. Check your internet and try again.', 3500); })
+      .finally(() => { clearTimeout(t); checking = false; });
+  }
+
+  /* ---------- Home ---------- */
+  function renderHome(){
+    const done = pathDone(), latest = SORTED.slice(0,5);
+    const recent = state.recent.map(id=>ALL.find(t=>t.id===id)).filter(Boolean);
+    view.innerHTML = `<div class="home">
+      <a class="card" href="#start">
+        <h3>Start here</h3>
+        <p>${PATH_ALL.length} terms, in order, that unlock most of what Digital Foundry says.</p>
+        <div class="bar" aria-hidden="true"><i style="width:${Math.round(done/PATH_ALL.length*100)}%"></i></div>
+        <span class="go">${done===0?'Begin':done>=PATH_ALL.length?'All opened. Review the path':`Continue · ${done} of ${PATH_ALL.length} opened`} ›</span>
+      </a>
+      ${recent.length?`<h3 class="year">YOUR RECENT LOOKUPS</h3><div class="recent">${recent.map(t=>`<button data-goto="${t.id}">${esc(t.name)}</button>`).join('')}</div>`:''}
+      <h3 class="year">LATEST REVIEWS</h3>
+      <div class="rlist">${latest.map(r=>rowHTML(r,{sys:true})).join('')}</div>
+      <h3 class="year">CONSOLES</h3>
+      <div class="tiles">${PROFILES.map(p=>`<a class="tile" href="#c-${p.id}"><b>${esc(p.name)}</b><span>Released ${esc(p.released)}</span></a>`).join('')}</div>
+      <p class="count" style="margin-top:14px">${ALL.length} terms · ${SORTED.length} reviews${CONTENT.version && CONTENT.version.indexOf('__')!==0 ? ` · content from ${esc(fmtStamp(CONTENT.version))}` : ''}</p>
+      ${canUpdate() ? `<button class="upd-btn" data-check-updates>Check for new content</button>` : ''}
+    </div>`;
+  }
+
+  function renderSaved(){
+    const items = ALL.filter(t=>state.saved.has(t.id));
+    view.innerHTML = `<div class="section-head"><span class="eyebrow">${items.length} saved</span><h2>Saved terms</h2></div>` +
+      (items.length ? `<div class="list">${items.map(t=>termHTML(t,true)).join('')}</div>`
+        : `<div class="empty"><h3>Nothing saved</h3><p>Tap the star on any term to keep it here for quick reference while you watch.</p></div>`);
+  }
+
+  /* ---------- Term pop-up ---------- */
+  const sheet = document.getElementById('sheet'), sheetBody = document.getElementById('sheetBody');
+  const xSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  let sheetId = null, sheetPushed = false, pendingNav = null, lastFocus = null;
+  function fillSheet(){
+    const t = ALL.find(x=>x.id===sheetId); if (!t) return;
+    const saved = state.saved.has(t.id), st = sheetBody.scrollTop;
+    sheetBody.innerHTML = `<div class="sheet-top"><div><span class="cat-tag">${esc(t.catName)}</span><h3 id="sheet-title">${esc(t.name)}</h3></div>
+      <div class="sheet-acts"><button class="rbtn" data-star="${t.id}" aria-pressed="${saved}" aria-label="${saved?'Remove from':'Add to'} saved">${saved?starSvg:starOff}</button><button class="rbtn" data-sheet-close aria-label="Close">${xSvg}</button></div></div>
+      <div class="detail">
+        <p class="short"><b>In short</b>${esc(t.meaning)}</p>
+        ${diagramFor(t)}
+        ${t.deep?`<div class="deep"><b>In more depth</b><p>${esc(t.deep)}</p></div>`:''}
+        <div class="judge"><b>What DF is judging</b>${esc(t.judge)}</div>
+        ${seenIn(t)}
+      </div>
+      <button class="gloss-btn" data-sheet-gloss="${t.id}">Open in the Glossary \u203a</button>`;
+    sheetBody.scrollTop = st;
+  }
+  function openSheet(id){
+    if (!ALL.some(x=>x.id===id)) return;
+    looked(id); const fresh = sheetId!==id; sheetId = id; fillSheet(); if (fresh) sheetBody.scrollTop = 0;
+    if (sheet.hidden){ lastFocus = document.activeElement; sheet.hidden = false; sheet.offsetHeight; sheet.classList.add('on'); document.documentElement.classList.add('lock'); }
+    if (!sheetPushed){ try { history.pushState({dfSheet:1}, ''); sheetPushed = true; } catch(e){} }
+    const x = sheetBody.querySelector('[data-sheet-close]'); if (x) x.focus({preventScroll:true});
+  }
+  function hideSheet(){
+    sheetId = null; sheet.classList.remove('on'); document.documentElement.classList.remove('lock');
+    setTimeout(()=>{ if (!sheetId) { sheet.hidden = true; sheetPanel.style.transform=''; } }, 240);
+    if (lastFocus && document.contains(lastFocus)) try { lastFocus.focus({preventScroll:true}); } catch(e){}
+  }
+  function go(n){ if (location.hash==='#'+n) { route(); } else location.hash = n; }
+  function closeSheet(nav){
+    pendingNav = nav || null;
+    if (sheetPushed) history.back();
+    else { hideSheet(); if (nav) go(nav); }
+  }
+  window.addEventListener('popstate', () => {
+    if (!sheetPushed) return;
+    sheetPushed = false; hideSheet();
+    if (pendingNav){ const n = pendingNav; pendingNav = null; setTimeout(()=>{ go(n); if (n==='glossary') afterGloss(); }, 0); }
+  });
+  let glossTarget = null;
+  function afterGloss(){ const id = glossTarget; glossTarget = null; if (!id) return; setTimeout(()=>{ const el=document.getElementById('t-'+id); if(el) el.scrollIntoView({block:'center'}); }, 60); }
+  const sheetPanel = sheet.querySelector('.sheet-panel');
+  /* Drag the handle (or the top of the panel when scrolled to the top) down to close. */
+  let dy0 = null, dragging = false;
+  sheetPanel.addEventListener('touchstart', e => { if (e.target.closest('#sheetGrab') || sheetBody.scrollTop<=0) { dy0 = e.touches[0].clientY; dragging = false; } else dy0 = null; }, {passive:true});
+  sheetPanel.addEventListener('touchmove', e => { if (dy0===null) return; const d = e.touches[0].clientY - dy0; if (d>6) { dragging = true; sheetPanel.style.transition='none'; sheetPanel.style.transform=`translateY(${d}px)`; } }, {passive:true});
+  sheetPanel.addEventListener('touchend', e => { if (dy0===null) return; const d = e.changedTouches[0].clientY - dy0; sheetPanel.style.transition=''; dy0 = null;
+    if (dragging && d>90) closeSheet(); else sheetPanel.style.transform=''; dragging = false; }, {passive:true});
+
+  function render(){
+    renderView();
+    if (sheetId) fillSheet();
+  }
+  function renderView(){
+    document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current', a.dataset.tab===state.tab?'page':'false'));
+    const g = state.tab==='glossary' && !state.sub, detail = state.tab==='reviews' && SORTED.find(x=>x.id===state.review);
+    const prof = state.sub && state.sub!=='start' ? PROFILES.find(p=>'c-'+p.id===state.sub) : null;
+    document.getElementById('searchBox').hidden = !!(detail || state.sub || state.tab==='saved');
+    chips.hidden = !g;
+    if (detail) { renderReviewDetail(detail); return; }
+    if (state.sub==='start') { renderStart(); return; }
+    if (state.sub && state.sub.startsWith('cmp-')) { const [x,y] = state.sub.slice(4).split('--').map(i=>SORTED.find(r=>r.id==='r-'+i)); if (x && y) { renderCompare(x,y); return; } }
+    if (prof) { renderProfile(prof); return; }
+    if (g) renderChips();
+    if (state.q && state.tab!=='saved') renderSearch();
+    else if (g) renderGlossary();
+    else if (state.tab==='reviews') renderReviewList();
+    else if (state.tab==='home') renderHome();
+    else renderSaved();
+  }
+
+  let listScroll = {}, fromList = false, routed = false;
+  function route(){
+    const h = location.hash.replace('#','');
+    const key = () => state.review || state.sub || state.tab;
+    if (routed) listScroll[key()] = window.scrollY;
+    const wasDeep = !!(state.review || state.sub);
+    if (h.startsWith('r-') && SORTED.some(r=>r.id===h)) { state.tab='reviews'; state.sub=null; state.review=h; }
+    else if (h==='start') { state.review=null; state.tab='home'; state.sub='start'; }
+    else if (h.startsWith('c-') && PROFILES.some(p=>'c-'+p.id===h)) { state.review=null; state.tab='reviews'; state.sub=h; }
+    else if (h.startsWith('cmp-') && h.slice(4).split('--').length===2 && h.slice(4).split('--').every(i=>SORTED.some(r=>r.id==='r-'+i))) { state.review=null; state.tab='reviews'; state.sub=h; }
+    else { state.review=null; state.sub=null; state.tab = ['home','glossary','reviews','saved'].includes(h) ? h : 'home'; }
+    render();
+    window.scrollTo(0, (wasDeep && !state.review) ? (listScroll[key()]||0) : 0);
+    if (routed) fromList = true;
+    routed = true;
+  }
+
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-sheet-close]')) { closeSheet(); return; }
+    if (e.target.closest('[data-check-updates]')) { checkUpdates(true); return; }
+    if (e.target.closest('[data-apply-update]')) { location.hash = 'home'; location.reload(); return; }
+    const sg = e.target.closest('[data-sheet-gloss]');
+    if (sg){ const id = sg.dataset.sheetGloss; state.open.add(id); state.cat='all'; state.q=''; q.value=''; glossTarget = id; closeSheet('glossary'); if (!sheetPushed) afterGloss(); return; }
+    const sa = e.target.closest('#sheet a[href^="#"]');
+    if (sa){ e.preventDefault(); closeSheet(sa.getAttribute('href').slice(1)); return; }
+    const sy = e.target.closest('[data-sys]');
+    const tp = e.target.closest('[data-top]');
+    if (tp){ const t = TOPS.find(x=>x.id===tp.dataset.top); let pick = t.subs[0];
+      if (t.subs.length>1){ try{ const v=localStorage.getItem('df-s2sub'); if (t.subs.includes(v)) pick=v; }catch(err){} }
+      state.sys = pick; state.filter='all'; try{ localStorage.setItem('df-sys', state.sys); }catch(err){} render(); window.scrollTo(0,0); return; }
+    if (sy){ state.sys = sy.dataset.sys; if (TOPS[0].subs.includes(state.sys)) { try{ localStorage.setItem('df-s2sub', state.sys); }catch(err){} } state.filter='all'; try{ localStorage.setItem('df-sys', state.sys); }catch(err){} render(); window.scrollTo(0,0); return; }
+    const fi = e.target.closest('[data-filter]');
+    if (fi){ state.filter = fi.dataset.filter; const x = view.querySelector('.fchips'), sl = x ? x.scrollLeft : 0; render(); const y = view.querySelector('.fchips'); if (y) y.scrollLeft = sl; return; }
+    const stp = e.target.closest('[data-step]');
+    if (stp){ e.preventDefault(); step(+stp.dataset.step); return; }
+    const mr = e.target.closest('[data-more]');
+    if (mr){ state.more.add(mr.dataset.more); render(); return; }
+    const bk = e.target.closest('[data-back]');
+    if (bk){ if (fromList && history.length>1) history.back(); else location.hash = bk.dataset.back || 'reviews'; return; }
+    const pfb = e.target.closest('[data-profile-filter]');
+    if (pfb){ state.sys = pfb.dataset.profileSys; state.filter = pfb.dataset.profileFilter; location.hash='reviews'; return; }
+    const os = e.target.closest('[data-open-sys]');
+    if (os){ state.sys = os.dataset.openSys; state.filter='all'; }
+    const tg = e.target.closest('[data-toggle]'), st = e.target.closest('[data-star]'), ct = e.target.closest('[data-cat]'), gt = e.target.closest('[data-goto]');
+    if (tg){ const id=tg.dataset.toggle; if (state.open.has(id)) state.open.delete(id); else { state.open.add(id); looked(id); } render(); }
+    else if (st){ const id=st.dataset.star; state.saved.has(id)?state.saved.delete(id):state.saved.add(id); persist(); render(); }
+    else if (ct){ state.cat=ct.dataset.cat; render(); window.scrollTo(0,0); }
+    else if (gt){ openSheet(gt.dataset.goto); }
+  });
+  q.addEventListener('input', () => { state.q = q.value.trim(); render(); });
+
+  /* Swipe left = older review, swipe right = newer. Ignored inside sideways-scrolling tables. */
+  let sx=0, sy0=0, st0=0, sok=false;
+  view.addEventListener('touchstart', e => { sok = !sheetId && !!state.review && e.touches.length===1 && !e.target.closest('.modes'); if (!sok) return; sx=e.touches[0].clientX; sy0=e.touches[0].clientY; st0=Date.now(); }, {passive:true});
+  view.addEventListener('touchend', e => {
+    if (!sok) return; sok=false;
+    const t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy0;
+    if (Math.abs(dx)>70 && Math.abs(dx)>2.2*Math.abs(dy) && Date.now()-st0<700) step(dx<0?1:-1);
+  }, {passive:true});
+  document.addEventListener('keydown', e => { if (sheetId) { if (e.key==='Escape') closeSheet(); return; } if (!state.review || e.target===q) return; if (e.key==='ArrowRight') step(1); else if (e.key==='ArrowLeft') step(-1); });
+
+  window.addEventListener('hashchange', route);
+  const hdr = document.querySelector('header');
+  function setHdr(){ document.documentElement.style.setProperty('--hdr', hdr.offsetHeight + 'px'); }
+  try { new ResizeObserver(setHdr).observe(hdr); } catch(e) { window.addEventListener('resize', setHdr); }
+  setHdr();
+  let lastY = 0, ticking = false, quietUntil = 0, hdrShown = true;
+  function setHdrVis(show){
+    if (show===hdrShown) return; hdrShown = show;
+    hdr.classList.toggle('hide', !show);
+    document.documentElement.style.setProperty('--hdrvis', show ? 'var(--hdr)' : '0px');
+  }
+  window.addEventListener('scroll', () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false; const y = window.scrollY;
+      if (Date.now() < quietUntil || document.activeElement===q || sheetId) { lastY = y; return; }
+      if (y < hdr.offsetHeight) { setHdrVis(true); lastY = y; return; }
+      if (y > lastY + 10) { setHdrVis(false); lastY = y; }
+      else if (y < lastY - 10) { setHdrVis(true); lastY = y; }
+    });
+  }, {passive:true});
+  q.addEventListener('focus', () => setHdrVis(true));
+  window.addEventListener('hashchange', () => { quietUntil = Date.now() + 350; setHdrVis(true); });
+  route();
+  setTimeout(() => checkUpdates(false), 1500);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState==='visible') checkUpdates(false); });
+})();
+</script>
