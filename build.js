@@ -4,8 +4,8 @@
 //   node build.js --bump   Same, but first stamp data.json with a new version. Use this after
 //                          changing any terms or reviews, so the app offers the new content.
 //   node build.js --check  Only check data.json for mistakes; build nothing.
-//   --out=<folder>         Where to write the app files. Default: ../df-dictionary/www if that
-//                          folder exists (the Capacitor project next to this one), otherwise ./www
+//   --out=<folder>         Where to write the app files. Default: the www folder of the Capacitor project next to
+//                          this one (df-dictionary-app or df-dictionary), otherwise ./www
 //
 // No packages needed: plain Node.js 18 or newer.
 const fs = require('fs');
@@ -65,8 +65,9 @@ if (args.includes('--bump')) {
 
 /* ---------- build the app page ---------- */
 const outArg = args.find(a => a.startsWith('--out='));
-const sibling = path.join(root, '..', 'df-dictionary', 'www');
-const out = outArg ? path.resolve(outArg.slice(6)) : (fs.existsSync(sibling) ? sibling : path.join(root, 'www'));
+// The Capacitor project sits next to this folder, as df-dictionary-app (or df-dictionary).
+const sibling = ['df-dictionary-app', 'df-dictionary'].map(n => path.join(root, '..', n, 'www')).find(p => fs.existsSync(p));
+const out = outArg ? path.resolve(outArg.slice(6)) : (sibling || path.join(root, 'www'));
 fs.mkdirSync(path.join(out, 'fonts'), { recursive: true });
 
 let shell = fs.readFileSync(path.join(root, 'app', 'shell.html'), 'utf8');

@@ -7,12 +7,12 @@ A personal Android app (built with Capacitor) that explains the technical terms 
 - `app/shell.html`: the app's design and code (HTML, CSS and JavaScript in one file). It has four slots that `build.js` fills: `__glossary__`, `__reviews__`, `__dataversion__` and `__dataurl__`.
 - `app/fonts/`: the fonts the app carries so it works offline.
 - `build.js`: checks `data.json` and builds the app page (`index.html` plus `fonts/`). It needs no packages.
-- The Capacitor Android project lives in a separate folder, `Documents\df-dictionary`, next to this repository. `build.js` writes straight into its `www` folder when that folder exists.
+- The Capacitor Android project lives in a separate folder next to this repository: `Documents\ClaudeProjects\DF Dictionary\df-dictionary-app`. `build.js` writes straight into its `www` folder when that folder exists.
 
 ## Content updates without rebuilding
 The installed app downloads `data.json` from GitHub (raw.githubusercontent.com, `main` branch) when it opens. If the file's `version` is newer than the app's own content, the app shows "New content is ready".
 - **Content change** (terms or reviews): edit `data.json`, run `node build.js --bump`, then commit and push. Nothing needs rebuilding in Android Studio.
-- **Design or code change** (`app/shell.html`): run `node build.js`, then in `Documents\df-dictionary` run `npx cap sync` and press Run in Android Studio with the phone plugged in.
+- **Design or code change** (`app/shell.html`): run `node build.js`, then in the `df-dictionary-app` folder run `npx cap sync` and press Run in Android Studio with the phone plugged in.
 - GitHub can serve the previous `data.json` for a minute or two after a push.
 
 ## Content rules (the owner's)
